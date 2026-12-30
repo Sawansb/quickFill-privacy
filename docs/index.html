@@ -178,7 +178,7 @@
 </head>
 <body>
   <header>
-    <div class="badge">100% Offline &amp; Encrypted</div>
+    <div class="badge">Local Vault &amp; Encrypted</div>
     <h1>QuickFill Privacy Policy</h1>
     <p>How QuickFill protects your saved links, IDs, and form snippets.</p>
   </header>
@@ -186,21 +186,35 @@
   <main>
     <div class="card">
       <div class="meta">
-        <span><strong>Effective Date:</strong> December 29, 2026</span>
+        <span><strong>Effective Date:</strong> December 30, 2026</span>
         <span><strong>App:</strong> QuickFill (<code>com.quickfill.android</code>)</span>
       </div>
 
       <div class="summary">
-        <strong>Summary:</strong> QuickFill runs completely offline on your Android device. It does
-        <strong>not</strong> request the <code>INTERNET</code> permission, contains no ads or analytics SDKs,
-        and never uploads, sells, or shares your data with anyone.
+        <strong>Summary:</strong> Your saved <strong>vault snippets stay local and encrypted on your device</strong>.
+        QuickFill never uploads, reads, sells, or shares your saved snippet labels, values, URLs, or IDs.
+        To improve app stability, performance, feature delivery, and user communication, QuickFill uses
+        Google Firebase services that collect limited technical and app-usage diagnostics as described below.
       </div>
 
-      <h2>1. Information We Collect</h2>
+      <h2>1. Information We Collect &amp; What Stays Local</h2>
+      <p><strong>Information that is never uploaded (strictly on-device):</strong></p>
+      <ul>
+        <li>Your saved snippet labels, values/URLs/IDs, categories, pinned flags, and sensitive flags.</li>
+        <li>Form contents typed into other apps through Android Autofill.</li>
+        <li>Biometric data, which is handled solely by Android.</li>
+      </ul>
+      <p><strong>Limited technical information collected through Google Firebase:</strong></p>
+      <ul>
+        <li><strong>Firebase Analytics:</strong> App usage events such as app opens, screen views, and feature engagement, along with basic device and app metadata such as OS version, app version, device model, and approximate region derived from IP address.</li>
+        <li><strong>Firebase Crashlytics:</strong> Crash logs and stack traces to diagnose errors. Vault contents are not attached.</li>
+        <li><strong>Firebase Performance Monitoring:</strong> App startup timing and screen-rendering performance metrics.</li>
+        <li><strong>Firebase Cloud Messaging, In-App Messaging, Remote Config, and App Check:</strong> App/device instance identifiers, push tokens, and integrity signals (including Google Play Integrity) used to deliver notifications and messages, configure app features, and help protect against abuse.</li>
+      </ul>
       <p>
-        QuickFill does <strong>not</strong> collect, transmit, or store any personal information on external
-        servers. Everything you save stays strictly on your device unless you explicitly copy it, autofill it
-        into another app, or export a local backup file.
+        These Firebase services are provided by Google and operate under
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.
+        Your saved vault snippet contents are not sent to Google or other third parties.
       </p>
 
       <h2>2. Local Data Storage &amp; Encryption</h2>
@@ -231,8 +245,8 @@
         QuickFill never accesses or uploads these files outside your explicit selection.
       </p>
 
-      <h2>4. Android Permissions</h2>
-      <p>QuickFill only uses permissions needed for the features you enable:</p>
+      <h2>4. Android Permissions &amp; Why They Are Used</h2>
+      <p>QuickFill only requests permissions required for features you choose to use:</p>
       <table>
         <thead>
           <tr>
@@ -242,31 +256,35 @@
         </thead>
         <tbody>
           <tr>
+            <td><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code></td>
+            <td>Required by Google Firebase services (Analytics, Crashlytics, Performance Monitoring, Remote Config, Cloud Messaging, In-App Messaging, and App Check). Your saved vault snippets are never transmitted.</td>
+          </tr>
+          <tr>
             <td><code>SYSTEM_ALERT_WINDOW</code><br />(Optional)</td>
-            <td>Displays the floating edge gesture handle and quick-picker card over other apps. You can use Autofill, the Quick Settings tile, or shortcuts without it.</td>
+            <td>Displays the floating edge gesture handle and quick-picker card over other apps. You can use Autofill, the Quick Settings tile, or shortcuts without granting this permission.</td>
           </tr>
           <tr>
             <td><code>FOREGROUND_SERVICE</code> &amp;<br /><code>FOREGROUND_SERVICE_SPECIAL_USE</code></td>
-            <td>Keeps the optional edge handle active over other apps with a persistent notification that lets you pause it anytime.</td>
+            <td>Keeps the optional floating edge handle responsive over other apps while displaying a persistent notification that lets you pause it anytime.</td>
           </tr>
           <tr>
             <td><code>POST_NOTIFICATIONS</code></td>
-            <td>Shows the active edge handle notification and its <strong>Pause Handle</strong> action.</td>
+            <td>Displays the status notification for the active edge handle (including its <strong>Pause Handle</strong> action) and optional app update or tip push notifications.</td>
           </tr>
           <tr>
             <td><code>USE_BIOMETRIC</code></td>
-            <td>Optional biometric or device PIN verification to unlock the vault or sensitive snippets. QuickFill never accesses or stores biometric data.</td>
+            <td>Lets you lock the vault or protect sensitive snippets using your device's biometrics or screen lock. QuickFill never sees, reads, or stores biometric data; verification is handled entirely by Android.</td>
           </tr>
           <tr>
             <td><code>RECEIVE_BOOT_COMPLETED</code></td>
-            <td>Restores the floating edge handle after a reboot or app update, only if enabled and overlay permission is granted.</td>
+            <td>Restores the floating edge handle after a device reboot or app update, only if you enabled it and granted overlay permission.</td>
           </tr>
         </tbody>
       </table>
       <p>
-        QuickFill does <strong>not</strong> request <code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>,
-        <code>CAMERA</code>, <code>MICROPHONE</code>, <code>LOCATION</code>, <code>CONTACTS</code>, or broad
-        storage permissions.
+        QuickFill does <strong>not</strong> request <code>CAMERA</code>, <code>MICROPHONE</code>,
+        <code>LOCATION</code>, <code>CONTACTS</code>, or <code>READ_EXTERNAL_STORAGE</code> /
+        <code>WRITE_EXTERNAL_STORAGE</code>.
       </p>
 
       <h2>5. Android Autofill Service</h2>
@@ -306,8 +324,23 @@
 
       <h2>9. Third-Party Services &amp; Analytics</h2>
       <p>
-        QuickFill includes <strong>no</strong> advertising networks, analytics platforms, crash telemetry SDKs,
-        or cloud backends.
+        QuickFill uses the following Google Firebase services to support app diagnostics, performance,
+        feature configuration, app integrity, and user communication:
+      </p>
+      <ul>
+        <li>Google Analytics for Firebase</li>
+        <li>Firebase Crashlytics</li>
+        <li>Firebase Performance Monitoring</li>
+        <li>Firebase Remote Config</li>
+        <li>Firebase Cloud Messaging (FCM)</li>
+        <li>Firebase In-App Messaging</li>
+        <li>Firebase App Check (Google Play Integrity)</li>
+      </ul>
+      <p>
+        QuickFill does not include third-party advertising networks. Firebase services may process the
+        limited technical information described in Section 1 and are subject to
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.
+        Your encrypted vault snippet contents are never sent to Google or any third party.
       </p>
 
       <h2>10. Children's Privacy</h2>
@@ -329,7 +362,7 @@
     </div>
 
     <footer>
-      &copy; 2026 QuickFill &middot; Offline encrypted snippet vault for Android
+      &copy; 2026 QuickFill &middot; Encrypted on-device snippet vault for Android
     </footer>
   </main>
 </body>
